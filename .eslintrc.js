@@ -50,6 +50,8 @@ module.exports = {
         ],
       },
     ],
+    // The base rule reports TypeScript types and duplicates the typescript-eslint rule below.
+    'no-unused-vars': 'off',
     '@typescript-eslint/no-unused-vars': [
       'error',
       {
