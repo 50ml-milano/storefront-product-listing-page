@@ -11,6 +11,7 @@ import { FunctionComponent } from 'preact';
 import { useCallback, useEffect, useState } from 'preact/hooks';
 import ViewSwitcher from 'src/components/ViewSwitcher';
 
+import {ApplyFilterButton} from "../components/ApplyFilterButton";
 import Facets, {SelectedFilters} from '../components/Facets';
 import { FilterButton } from '../components/FilterButton';
 import { SearchBar } from '../components/SearchBar';
@@ -30,7 +31,6 @@ import {
   generateGQLSortInput,
   getSortOptionsfromMetadata,
 } from '../utils/sort';
-import {ApplyFilterButton} from "../components/ApplyFilterButton";
 
 interface Props {
   facets: Facet[];
@@ -150,7 +150,7 @@ export const ProductsHeader: FunctionComponent<Props> = ({
                     className="text-black border-black border-[1px] ring-black ring-opacity-5 text-[0.875rem] rounded-[0.7rem] w-[9.45rem] h-[2.6rem] font-['FuturaBT-Light']"
                     onClick={() => searchCtx.clearFilters()}
                 >
-                  {translation.Filter.clearAll+'(' + searchCtx.filterCount + ')'}
+                  {`${translation.Filter.clearAll}(${searchCtx.filterCount})`}
                 </button>
               </div>
               <ApplyFilterButton

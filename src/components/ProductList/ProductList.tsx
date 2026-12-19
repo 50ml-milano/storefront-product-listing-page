@@ -59,7 +59,7 @@ export const ProductList: FunctionComponent<ProductListProps> = ({
     <div
       className={classNames(
         'ds-sdk-product-list bg-body pb-2xl sm:pb-24',
-        className + ' key-' + Math.floor(Math.random() * 11)
+        `${className} key-${Math.floor(Math.random() * 11)}`
       )}
     >
       {cartUpdated && (

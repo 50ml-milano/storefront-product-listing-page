@@ -35,11 +35,6 @@ export const SortDropdown: FunctionComponent<SortDropdownProps> = ({
 
   const selectedOption = sortOptions.find((e) => e.value === value);
   const translation = useTranslation();
-  const sortOptionTranslation = translation.SortDropdown.option;
-  const sortOption = sortOptionTranslation.replace(
-    '{selectedOption}',
-    `${selectedOption?.label}`
-  );
   const Label: string = isSortFromUrl ? (selectedOption ? selectedOption.label.toUpperCase() : translation.SortDropdown.title.toUpperCase())
       : translation.SortDropdown.title.toUpperCase();
   const {

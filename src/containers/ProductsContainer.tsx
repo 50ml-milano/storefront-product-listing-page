@@ -9,7 +9,6 @@ it.
 
 import { FunctionalComponent, FunctionComponent } from 'preact';
 import { useEffect} from 'preact/hooks';
-import { ProductCardShimmer } from 'src/components/ProductCardShimmer';
 import { useProducts, useSensor, useTranslation } from 'src/context';
 import { PageSizeOption } from 'src/types/interface';
 import {
@@ -19,6 +18,7 @@ import {
 
 import { Alert } from '../components/Alert';
 import { Pagination } from '../components/Pagination';
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- disabled feature, kept for re-enabling (MAG-278)
 import { PerPagePicker, PerPagePickerProps } from '../components/PerPagePicker';
 import { ProductList } from '../components/ProductList';
 
@@ -38,13 +38,14 @@ export const ProductsContainer: FunctionComponent<Props> = ({
     setCurrentPage,
     currentPage,
     setPageSize,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- disabled feature, kept for re-enabling (MAG-278)
     pageSize,
     totalPages,
     totalCount,
     minQueryLength,
     minQueryLengthReached,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- disabled feature, kept for re-enabling (MAG-278)
     pageSizeOptions,
-    loading,
     prevItems,
   } = productsCtx;
 
@@ -54,7 +55,6 @@ export const ProductsContainer: FunctionComponent<Props> = ({
     }
   }, []);
 
-  const productCardArray = Array.from({ length: 8 });
   const goToPage = (page: number | string) => {
     if (typeof page === 'number') {
       setCurrentPage(page);
@@ -68,6 +68,7 @@ export const ProductsContainer: FunctionComponent<Props> = ({
   };
   const translation = useTranslation();
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- disabled feature, kept for re-enabling (MAG-278)
   const getPageSizeTranslation = (
     pageSize: number,
     pageSizeOptions: PageSizeOption[],

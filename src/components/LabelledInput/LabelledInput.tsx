@@ -9,6 +9,7 @@ it.
 
 import { FunctionComponent } from 'preact';
 import { ChangeEvent } from 'preact/compat';
+
 import {useSensor} from '../../context';
 
 // Maybe someday extend the `type` field to allow more inputs like `range` or `time`

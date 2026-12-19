@@ -8,13 +8,12 @@ it.
 */
 
 import { FunctionComponent } from 'preact';
-import {MutableRef, useRef, useState} from 'preact/hooks';
+import {useState} from 'preact/hooks';
 import FilterButton from 'src/components/FilterButton';
 import Loading from 'src/components/Loading';
 import Shimmer from 'src/components/Shimmer';
 
 import { CategoryFilters } from '../components/CategoryFilters';
-import { SelectedFilters } from '../components/Facets';
 import {
   useProducts,
   useSearch,
@@ -24,7 +23,6 @@ import {
 } from '../context';
 import { ProductsContainer } from './ProductsContainer';
 import { ProductsHeader } from './ProductsHeader';
-import {Product} from "../types/interface";
 
 export const App: FunctionComponent = () => {
   const searchCtx = useSearch();
