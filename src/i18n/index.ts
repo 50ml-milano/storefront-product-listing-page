@@ -36,6 +36,7 @@ import { lt_LT } from './lt_LT';
 import { lv_LV } from './lv_LV';
 import { nb_NO } from './nb_NO';
 import { nl_NL } from './nl_NL';
+import { pl_PL } from './pl_PL';
 import { pt_BR } from './pt_BR';
 import { pt_PT } from './pt_PT';
 import { ro_RO } from './ro_RO';
@@ -46,7 +47,6 @@ import { th_TH } from './th_TH';
 import { tr_TR } from './tr_TR';
 import { zh_Hans_CN } from './zh_Hans_CN';
 import { zh_Hant_TW } from './zh_Hant_TW';
-import { pl_PL } from './pl_PL';
 export {
   ar_AE,
   bg_BG,

@@ -8,10 +8,9 @@ it.
 */
 
 import { FunctionComponent } from 'preact';
+import {useRef} from 'preact/compat';
 
 import { useTranslation } from '../../context/translation';
-
-import {useEffect, useState, useRef} from 'preact/compat';
 
 export interface FilterButtonProps {
     displayFilter: () => void;

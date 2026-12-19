@@ -9,8 +9,6 @@ it.
 
 import { FunctionComponent } from 'preact';
 
-import { useTranslation } from '../../context/translation';
-
 export interface ApplyFilterButtonProps {
     displayFilter: () => void;
     title?: string;
@@ -19,7 +17,6 @@ export const ApplyFilterButton: FunctionComponent<ApplyFilterButtonProps> = ({
   displayFilter,
   title,
 }: ApplyFilterButtonProps) => {
-  const translation = useTranslation();
     return (
         <div className="ds-sdk-filter-button">
             <button

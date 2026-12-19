@@ -310,7 +310,7 @@ const ProductsContextProvider = ({ children }: WithChildrenProps) => {
         prevFiltersCount.current=searchCtx.filters.length;
         if (pagination) {
           if (currentPage == prevPage.current) {
-            let dataItems = data?.productSearch?.items || [];
+            const dataItems = data?.productSearch?.items || [];
             setPrevItems(prevProds.current);
             prevProds.current = dataItems.concat(prevProds.current);
           } else {
@@ -402,12 +402,13 @@ const ProductsContextProvider = ({ children }: WithChildrenProps) => {
       handleUrlPagination(1);
     }
   };
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- disabled feature, kept for re-enabling (MAG-278)
   const disableScroll = () => {
     // Get the current page scroll position
-    let scrollTop =
+    const scrollTop =
         window.scrollY ||
         document.documentElement.scrollTop;
-    let scrollLeft =
+    const scrollLeft =
         window.scrollX ||
         document.documentElement.scrollLeft;
 

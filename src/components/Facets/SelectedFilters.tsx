@@ -9,14 +9,13 @@ it.
 
 import { FunctionComponent } from 'preact';
 
-import { useProducts, useSearch, useTranslation } from '../../context';
+import { useProducts, useSearch } from '../../context';
 import Pill from '../Pill';
 import { formatBinaryLabel, formatRangeLabel } from './format';
 
 export const SelectedFilters: FunctionComponent = ({}) => {
   const searchCtx = useSearch();
   const productsCtx = useProducts();
-  const translation = useTranslation();
 
   return (
     <div className={`inline-flex relative w-full ${searchCtx.filters?.length > 0 ? 'overflow-x-scroll scrollbar-search' : ''}`}>

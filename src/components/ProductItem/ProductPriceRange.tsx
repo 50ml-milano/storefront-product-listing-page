@@ -10,10 +10,11 @@ it.
 import { FunctionComponent } from 'preact';
 import { useContext } from 'preact/hooks';
 
+import '../ProductItem/ProductPriceRange.css';
+
 import { TranslationContext } from '../../context/translation';
 import { Product, RefinedProduct } from '../../types/interface';
 import { getProductPrice } from '../../utils/getProductPrice';
-import '../ProductItem/ProductPriceRange.css';
 export interface ProductPriceRangeProps {
   isComplexProductView: boolean;
   item: Product | RefinedProduct;
@@ -48,6 +49,7 @@ export const ProductPriceRange: FunctionComponent<ProductPriceRangeProps> = ({
       item?.refineProduct?.priceRange?.minimum?.final ??
       item?.refineProduct?.price?.final;
   }
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- disabled feature, kept for re-enabling (MAG-278)
   const getBundledPrice = (
     item: Product | RefinedProduct,
     currencySymbol: string,
@@ -104,8 +106,8 @@ export const ProductPriceRange: FunctionComponent<ProductPriceRangeProps> = ({
                     {getProductPrice(item, currencySymbol, currencyRate, true, true)}
                     {originalPrice}
                 </span>;
-            } else {
-                return <>
+            }
+            return <>
                     <span class={`price-text ${discount ? 'text-bold' : ''}`}> {getProductPrice(item, currencySymbol, currencyRate, false, true)}</span>
                     {discount && (
                         <span class="line-through text inline-block">
@@ -113,7 +115,7 @@ export const ProductPriceRange: FunctionComponent<ProductPriceRangeProps> = ({
                         </span>
                     )}
                 </>;
-            }
+            
         }
         return '';
     };
