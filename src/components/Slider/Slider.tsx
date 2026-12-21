@@ -8,7 +8,7 @@ it.
 */
 
 import { FunctionComponent } from 'preact';
-import { HTMLAttributes, useState } from 'preact/compat';
+import { HTMLAttributes, useRef, useState } from 'preact/compat';
 import { useEffect } from 'react';
 
 import '../Slider/Slider.css';
@@ -33,7 +33,8 @@ export type Bucket = {
 
 export const Slider: FunctionComponent<SliderProps> = ({ filterData }) => {
   const productsCtx = useProducts();
-  const [isFirstRender, setIsFirstRender] = useState(true);
+  const isFirstRender = useRef(true);
+  const maxPrice = filterData.buckets[filterData.buckets.length - 1].to;
   const preSelectedToPrice = productsCtx.variables.filter?.find(
     (obj) => obj.attribute === 'price'
   )?.range?.to;
@@ -47,14 +48,15 @@ export const Slider: FunctionComponent<SliderProps> = ({ filterData }) => {
     ) {
       setSelectedPrice(filterData.buckets[filterData.buckets.length - 1].to);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- resets the slider when the search changes; listing the buckets would reset it on every result
   }, [searchCtx]);
 
   useEffect(() => {
-    if (!isFirstRender) {
-      setSelectedPrice(filterData.buckets[filterData.buckets.length - 1].to);
+    if (!isFirstRender.current) {
+      setSelectedPrice(maxPrice);
     }
-    setIsFirstRender(false);
-  }, [filterData.buckets[filterData.buckets.length - 1].to]);
+    isFirstRender.current = false;
+  }, [maxPrice]);
 
   const { onChange } = useSliderFacet(filterData);
   const [selectedPrice, setSelectedPrice] = useState(

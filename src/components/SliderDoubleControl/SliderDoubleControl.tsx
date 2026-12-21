@@ -65,6 +65,7 @@ export const SliderDoubleControl: FunctionComponent<SliderProps> = ({
       setMinVal(min);
       setMaxVal(max);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- resets the range when the search changes; listing min and max would reset it on every result
   }, [searchCtx]);
 
   useEffect(() => {
@@ -179,7 +180,7 @@ export const SliderDoubleControl: FunctionComponent<SliderProps> = ({
       controlFromInput(fromSlider, fromInput, toInput, toSlider);
     toInput.oninput = () =>
       controlToInput(toSlider, fromInput, toInput, toSlider);
-  }, [minVal, maxVal, min, max]);
+  }, [minVal, maxVal, min, max, fromSliderId, toSliderId, fromInputId, toInputId]);
 
   const formatLabel = (price: number) => {
     const currencyRate = productsCtx.currencyRate

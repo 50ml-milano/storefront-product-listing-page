@@ -53,7 +53,7 @@ export const ProductList: FunctionComponent<ProductListProps> = ({
     : 'ds-sdk-product-list bg-body w-full mx-auto pb-2xl sm:pb-24';
   useEffect(() => {
     refreshCart && refreshCart();
-  }, [itemAdded]);
+  }, [itemAdded, refreshCart]);
 
   return (
     <div
