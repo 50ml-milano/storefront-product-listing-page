@@ -74,6 +74,7 @@ export const SortDropdown: FunctionComponent<SortDropdownProps> = ({
       menuRef?.removeEventListener('focusin', handleFocus);
       menuRef?.removeEventListener('focusout', handleFocus);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- menu listeners are bound once; setIsFocus is stable and setIsDropdownOpen(false) reads no props
   }, [sortOptionMenu]);
 
   return (

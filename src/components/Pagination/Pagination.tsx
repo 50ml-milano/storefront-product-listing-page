@@ -33,6 +33,7 @@ export const Pagination: FunctionComponent<PaginationProps> = ({
     }
 
     return () => {};
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- clamps a page past the end once, on mount
   }, []);
   const onPrevious = () => {
     if (currentPage > 1) {

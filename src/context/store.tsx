@@ -81,6 +81,7 @@ const StoreContextProvider = ({
       route,
       searchQuery,
     }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- store details are set once at mount; config and context are objects, so listing them would rebuild the store and refetch everything
     [environmentId, websiteCode, storeCode, storeViewCode]
   );
 

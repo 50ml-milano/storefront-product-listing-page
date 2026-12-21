@@ -45,6 +45,7 @@ const WishlistProvider: FunctionComponent = ({ children }) => {
 
   useEffect(() => {
     getWishlists();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- loads the wishlists once, on mount
   }, []);
 
   const getWishlists = async () => {

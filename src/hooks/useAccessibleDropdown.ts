@@ -147,6 +147,7 @@ export const useAccessibleDropdown = ({
         setIsDropdownOpen,
       });
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- select and setIsDropdownOpen are new functions every render; the key handlers are re-bound when the open state, focus or active option changes
   }, [isDropdownOpen, activeIndex, isFocus]);
 
   return {

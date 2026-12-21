@@ -208,6 +208,7 @@ const ProductsContextProvider = ({ children }: WithChildrenProps) => {
       loadNextPage,
       loadPrevPage,
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- loadNextPage/loadPrevPage change after every search; nothing reads them from variables, and a new variables object would re-run its consumers
   }, [
     searchCtx.phrase,
     searchCtx.filters,
@@ -490,6 +491,7 @@ const ProductsContextProvider = ({ children }: WithChildrenProps) => {
       // searchProducts(false,1);
 
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs on filter changes only; searchProducts is a new function every render and would refetch in a loop
   }, [searchCtx.filters]);
 
   useEffect(() => {
@@ -499,18 +501,21 @@ const ProductsContextProvider = ({ children }: WithChildrenProps) => {
       );
       searchCtx.setFilters(filtersFromUrl);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- reads filters from the URL once the metadata arrives; searchCtx is a new object every render
   }, [attributeMetadataCtx.filterableInSearch]);
 
   useEffect(() => {
     if (!loading) {
       searchProducts();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- searches on phrase, sort or page size changes only; adding loading or searchProducts would refetch after every search
   }, [searchCtx.phrase, searchCtx.sort, pageSize]);
 
   useEffect(() => {
     if (!loading) {
       searchProducts(true);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- loads the next or previous page on page changes only; adding loading or searchProducts would refetch after every search
   }, [currentPage]);
 
   return (
