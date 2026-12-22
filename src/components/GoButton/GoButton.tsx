@@ -8,9 +8,11 @@ it.
 */
 
 import {FunctionComponent} from 'preact';
-import '../GoButton/GoButton.css';
-import {TranslationContext} from '../../context';
 import {useContext} from "preact/hooks";
+
+import '../GoButton/GoButton.css';
+
+import {TranslationContext} from '../../context';
 
 export interface GoButtonProps {
     onClick: (e: any) => any;

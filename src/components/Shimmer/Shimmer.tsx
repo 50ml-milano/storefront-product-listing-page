@@ -8,15 +8,17 @@ it.
 */
 
 import { FunctionComponent } from 'preact';
-import {useProducts, useSensor, useStore} from 'src/context';
+import {useSensor, useStore} from 'src/context';
 
-import ButtonShimmer from '../ButtonShimmer';
-import FacetsShimmer from '../FacetsShimmer';
-import ProductCardShimmer from '../ProductCardShimmer';
 import {DEFAULT_PAGE_SIZE} from "../../utils/constants";
 import {getValueFromUrl} from "../../utils/handleUrlFilters";
+import ButtonShimmer from '../ButtonShimmer';
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- disabled feature, kept for re-enabling (MAG-278)
+import FacetsShimmer from '../FacetsShimmer';
+import ProductCardShimmer from '../ProductCardShimmer';
 
 export const Shimmer: FunctionComponent = () => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- disabled feature, kept for re-enabling (MAG-278)
   const facetsArray = Array.from({ length: 4 });
   const { screenSize } = useSensor();
   const numberOfColumns = screenSize.columns;

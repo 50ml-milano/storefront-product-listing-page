@@ -63,10 +63,10 @@ export const Slider: FunctionComponent<SliderProps> = ({ filterData }) => {
       : preSelectedToPrice
   );
   const handleSliderChange = (event: any) => {
-    onChange(filterData.buckets[0].from, parseInt(event.target.value));
+    onChange(filterData.buckets[0].from, parseInt(event.target.value, 10));
   };
   const handleNewPrice = (event: any) => {
-    setSelectedPrice(parseInt(event.target.value));
+    setSelectedPrice(parseInt(event.target.value, 10));
   };
 
   const formatLabel = (price: number) => {

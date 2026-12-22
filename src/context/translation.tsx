@@ -35,6 +35,7 @@ import {
   lv_LV,
   nb_NO,
   nl_NL,
+  pl_PL,
   pt_BR,
   pt_PT,
   ro_RO,
@@ -44,7 +45,6 @@ import {
   tr_TR,
   zh_Hans_CN,
   zh_Hant_TW,
-  pl_PL,
 } from '../i18n';
 import { useStore } from './store';
 

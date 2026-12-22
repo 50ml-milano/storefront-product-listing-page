@@ -12,7 +12,7 @@ import { useState } from 'preact/hooks';
 
 import '../ProductItem/ProductItem.css';
 
-import {useCart, useProducts, useStore, useTranslation} from '../../context';
+import {useProducts, useStore, useTranslation} from '../../context';
 import NoImage from '../../icons/NoImage.svg';
 import {
   Product,
@@ -28,6 +28,7 @@ import {
 import { htmlStringDecode } from '../../utils/htmlStringDecode';
 import { GoButton } from '../GoButton';
 import { ImageCarousel } from '../ImageCarousel';
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- disabled feature, kept for re-enabling (MAG-278)
 import { SwatchButtonGroup } from '../SwatchButtonGroup';
 import ProductPrice from './ProductPriceRange';
 
@@ -63,8 +64,8 @@ export const ProductItem: FunctionComponent<ProductProps> = ({
     ProductViewMedia[] | null
   >();
   const [refinedProduct, setRefinedProduct] = useState<RefinedProduct>();
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- disabled feature, kept for re-enabling (MAG-278)
   const [isHovering, setIsHovering] = useState(false);
-  const { addToCartGraphQL, refreshCart } = useCart();
   const { viewType } = useProducts();
   const {
     config: {
@@ -90,6 +91,7 @@ export const ProductItem: FunctionComponent<ProductProps> = ({
       }
   };
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- disabled feature, kept for re-enabling (MAG-278)
   const handleSelection = async (optionIds: string[], sku: string) => {
     const data = await refineProduct(optionIds, sku);
     setSelectedSwatch(optionIds[0]);
@@ -98,6 +100,7 @@ export const ProductItem: FunctionComponent<ProductProps> = ({
     setCarouselIndex(0);
   };
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- disabled feature, kept for re-enabling (MAG-278)
   const isSelected = (id: string) => {
     const selected = selectedSwatch ? selectedSwatch === id : false;
     return selected;
@@ -129,7 +132,6 @@ export const ProductItem: FunctionComponent<ProductProps> = ({
         product?.price_range?.minimum_price?.final_price?.value ||
       productView?.price?.regular?.amount?.value >
         productView?.price?.final?.amount?.value;
-  const isSimple = product?.__typename === 'SimpleProduct';
   const isComplexProductView = productView?.__typename === 'ComplexProductView';
   const isBundle = product?.__typename === 'BundleProduct';
   const isGrouped = product?.__typename === 'GroupedProduct';
@@ -158,6 +160,7 @@ export const ProductItem: FunctionComponent<ProductProps> = ({
   };
   const getProductAttribute = (name: string) => {
     if (!item || !item.productView || !item.productView.attributes) {
+      // eslint-disable-next-line no-console -- diagnostic for products without attributes
       console.log(`No attributes found for product. Item: ${item.product.sku}`);
       return '';
     }

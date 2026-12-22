@@ -12,10 +12,9 @@ import { HTMLAttributes, useEffect, useState } from 'preact/compat';
 
 import '../SliderDoubleControl/SliderDoubleControl.css';
 
-import { useProducts, useSearch } from '../../context';
+import { useProducts, useSearch, useTranslation } from '../../context';
 import useSliderFacet from '../../hooks/useSliderFacet';
 import { PriceFacet } from '../../types/interface';
-import {useTranslation} from "../../context";
 
 export interface SliderProps extends HTMLAttributes<HTMLInputElement> {
   filterData: PriceFacet;
