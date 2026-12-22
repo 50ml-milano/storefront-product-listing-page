@@ -54,6 +54,7 @@ const AttributeMetadataProvider: FunctionComponent = ({ children }) => {
     };
 
     fetchData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fetches the metadata once; storeCtx is a new object every render
   }, []);
 
   const attributeMetadataContext = {

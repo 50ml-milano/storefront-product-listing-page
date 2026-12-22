@@ -53,6 +53,7 @@ export const ProductsContainer: FunctionComponent<Props> = ({
     if (currentPage < 1) {
       goToPage(1);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fixes a page below 1 once, on mount
   }, []);
 
   const goToPage = (page: number | string) => {

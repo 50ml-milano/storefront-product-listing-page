@@ -93,7 +93,7 @@ const WidgetConfigContextProvider = ({ children }: { children?: any }) => {
         .finally(() => {
           setWidgetConfigFetched(true);
         });
-  }, [environmentId, storeCode]);
+  }, [environmentId, storeCode, widgetConfigFetched]);
 
   const getWidgetConfig = async (
     envId: string,
